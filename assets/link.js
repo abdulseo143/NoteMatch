@@ -33,19 +33,22 @@
 
   // Sorts the database's answers. hit: certainly this perfume. list: fits everything typed. near: only partly the same.
   N.rank = function (text, found) {
-    const q = words(text), main = q.filter((w) => !WHO.has(w));
+    const seen = new Set(), key = (t) => plain(t).trim().replace(/\s+/g, ' ');
+    found = found.filter((m) => { const k = key(m.name) + '|' + key(m.house); return !seen.has(k) && seen.add(k); });
+    const solid = (t) => key(t).replace(/ /g, ''), typed = solid(text), q = words(text), main = q.filter((w) => !WHO.has(w));
     const rows = found.map((m, i) => {
       const n = words(m.name), all = new Set(n.concat(words(m.house))), nameMain = n.filter((w) => !WHO.has(w));
-      const covered = main.filter((w) => all.has(w)).length, starts = q.filter((w) => all.has(w) || (w.length > 2 && Array.from(all).some((x) => x.startsWith(w)))).length;
-      return { m, i, named: nameMain.length > 0 && nameMain.every((w) => q.includes(w)), extra: main.length - covered, fits: q.length > 0 && starts === q.length, house: words(m.house).some((w) => q.includes(w)), share: main.length ? covered / main.length : 0,
+      const covered = main.filter((w) => all.has(w)).length, starts = q.filter((w) => all.has(w) || (w.length > 2 && !WHO.has(w) && Array.from(all).some((x) => x.startsWith(w)))).length;
+      const nm = solid(m.name), hs = solid(m.house), bare = nm.replace(hs, ''); // typed in full, so "Black Opium" is not mixed up with "Black Opium Le Parfum"
+      return { m, i, full: [nm, nm + hs, hs + nm, nm + 'by' + hs, bare && hs + bare].includes(typed), named: nameMain.length > 0 && nameMain.every((w) => q.includes(w)), extra: main.length - covered, fits: main.length > 0 && starts === q.length, house: words(m.house).some((w) => q.includes(w)), share: main.length ? covered / main.length : 0,
         who: n.filter((w) => WHO.has(w) && q.includes(w)).length, missing: n.filter((w) => WHO.has(w) && !q.includes(w)).length };
     });
-    const exact = rows.filter((r) => r.named && r.extra === 0).sort((a, b) => a.missing - b.missing || b.who - a.who || a.i - b.i);
-    const [a, b] = exact, sure = a && !a.missing && (!b || b.missing > 0 || b.who < a.who || N.same({ name: a.m.name, brand: a.m.house }, { name: b.m.name, brand: b.m.house }));
+    const exact = rows.filter((r) => r.full || (r.named && r.extra === 0)).sort((a, b) => b.full - a.full || a.missing - b.missing || b.who - a.who || a.i - b.i);
+    const [a, b] = exact, sure = a && (a.full || !a.missing) && (!b || (a.full && !b.full) || b.missing > 0 || b.who < a.who || N.same({ name: a.m.name, brand: a.m.house }, { name: b.m.name, brand: b.m.house }));
     const fits = exact.concat(rows.filter((r) => !exact.includes(r) && r.fits));
     return { hit: sure ? a.m : null, list: fits.map((r) => r.m), near: rows.filter((r) => !fits.includes(r) && (r.share >= 0.5 || (r.named && r.house))).sort((x, y) => y.named - x.named || y.share - x.share || x.i - y.i).slice(0, 4).map((r) => r.m) };
   };
-  N.lookup = async (text) => { const q = words(text).join(' '); return q ? N.rank(text, await N.webSearch(q)) : { hit: null, list: [], near: [] }; };
+  N.lookup = async (text) => { const w = plain(text).split(' ').filter(Boolean), kept = w.filter((x) => !NOISE.has(x)), q = (kept.every((x) => WHO.has(SAME[x] || x)) ? w : kept).join(' '); return q ? N.rank(text, await N.webSearch(q)) : { hit: null, list: [], near: [] }; };
 
   // ---- links ----
   const GENERIC = /^(products?|collections?|dp|gp|p|pd|item|itm|shop|store|catalog|category|perfumes?|fragrances?|beauty|brands?|all|frontpage|women|men|unisex|womens|mens|html|index|[a-z]{2}|[a-z]{2}[-_][a-z]{2}|(uae|saudi|ksa|egypt|kuwait|qatar)[-_][a-z]{2}|\d+)$/i;

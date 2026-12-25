@@ -1,6 +1,6 @@
 /* NoteMatch website. Colours come from tokens.css, the same file the extension uses. */
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.6 var(--font); }
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 ul { list-style: none; }
