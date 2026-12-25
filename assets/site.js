@@ -41,8 +41,9 @@ function byHand(s, name, open) {
 async function work(s, message, fn) {
   const run = ++sides[s].run; sides[s].busy = true;
   say(s, h('div', { class: 'loading' }, bottle(null, 52), text(message)));
-  try { const done = await fn(); if (run !== sides[s].run) return; done(); } catch (e) { if (run !== sides[s].run) return; say(s, h('h3', { text: 'That didn\'t work' }), text(e.message), byHand(s)); }
-  sides[s].busy = false; if (!sides[s].r) { sides[s].stuck = true; result(); }
+  try { const done = await fn(); if (run !== sides[s].run) return; sides[s].busy = false; done(); } catch (e) { if (run !== sides[s].run) return; sides[s].busy = false; say(s, h('h3', { text: 'That didn\'t work' }), text(e.message), byHand(s)); }
+  if (!sides[s].r) sides[s].stuck = true;
+  if (!sides.a.r || !sides.b.r) result();
   reveal();
 }
 const choose = (s, m) => work(s, 'Getting the notes of ' + m.name + '…', async () => { const p = await N.webPerfume(m); return () => (p && N.noteCount(p) ? (input(s).value = N.fullName(p), show(s, { p, how: 'web' })) : say(s, h('h3', { text: 'No notes yet' }), text('The database lists ' + m.name + ' without its notes.'), byHand(s, m.name, true))); });
@@ -70,7 +71,8 @@ const empty = (s) => say(s, h('div', { class: 'loading' }, bottle(null, 52), tex
 
 // What the middle says while there is no match to show.
 function waiting(a, b) {
-  const stuck = ['a', 'b'].filter((s) => sides[s].stuck);
+  const busy = ['a', 'b'].filter((s) => sides[s].busy), stuck = ['a', 'b'].filter((s) => sides[s].stuck);
+  if (busy.length) return busy.length === 2 ? 'Finding both perfumes…' : 'Finding the ' + NAME[busy[0]] + ' perfume…';
   if (stuck.length === 2) return 'Both perfumes need a choice from you';
   if (stuck.length) return 'The ' + NAME[stuck[0]] + ' perfume needs a choice from you';
   return a || b ? 'Add the ' + (a ? 'second' : 'first') + ' perfume to see the match' : 'Shared notes will meet in the middle';
