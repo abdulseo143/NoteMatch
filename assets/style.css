@@ -15,18 +15,24 @@ img { display: block; max-width: 100%; height: auto; }
 .skip { position: absolute; left: -9999px; } .skip:focus { left: 12px; top: 12px; z-index: 9; background: #fff; color: #10211c; padding: 8px 14px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-header.site { background: #0b1a15; color: #f8efdf; position: relative; z-index: 2; }
-header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-top: 18px; padding-bottom: 18px; }
-header.site a { color: #c9d8d0; text-decoration: none; font-size: 16px; padding: 4px 0; }
-header.site a:hover, header.site a[aria-current] { color: #fff; } header.site nav a[aria-current] { box-shadow: 0 2px 0 var(--primary); }
-header.site a.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 600 20px var(--display); color: #f8efdf; }
+header.site { background: var(--surface); color: var(--ink); box-shadow: 0 1px 0 var(--line); position: relative; z-index: 2; }
+header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding-top: 14px; padding-bottom: 14px; }
+header.site a { color: var(--soft); text-decoration: none; font-size: 16px; padding: 4px 0; }
+header.site a:hover, header.site a[aria-current] { color: var(--ink); } header.site nav a[aria-current] { box-shadow: 0 2px 0 var(--primary); }
+a.brand { display: flex; align-items: center; gap: 10px; font: 600 20px var(--display); text-decoration: none; } header.site a.brand { margin-right: auto; font-size: 20px; color: var(--ink); }
+#theme { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: background .12s; } #theme[hidden] { display: none; }
+#theme:hover { background: var(--hover); } #theme svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+[data-theme="dark"] .to-dark, [data-theme="light"] .to-light { display: none; }
+[data-theme="dark"] header.site { background: #0b1a15; box-shadow: none; }
 header.site nav { display: flex; flex-wrap: wrap; gap: 2px 24px; }
-header.site :focus-visible, .hero :focus-visible, .night :focus-visible { outline-color: var(--primary); }
+.hero :focus-visible, .night :focus-visible { outline-color: var(--primary); }
 .btn { display: inline-flex; align-items: center; min-height: 50px; padding: 10px 26px; border-radius: 999px; background: var(--primary); color: var(--on-primary) !important; font-weight: 600; font-size: 17px; text-decoration: none; transition: background .12s; }
 .btn:hover { background: #ffca66; }
 
 /* Hero: the two bottles, centred */
-.home header.site { position: absolute; inset: 0 0 auto; background: none; }
+/* Dark theme: the header lies over the photo. Light theme: it is a white bar above it. */
+[data-theme="dark"] .home header.site { position: absolute; inset: 0 0 auto; background: none; }
+[data-theme="light"] .home .hero .words { padding-top: 44px; }
 /* The text sits in the normal flow and --zone is the space kept for the bottles below it, so the two never overlap.
    In hero.webp the bottles start 59% down, so the picture is made just tall enough for them to fill the zone. */
 .hero { --zone: max(clamp(330px, 100svh - 440px, 600px), 21.5vw); position: relative; overflow: hidden; background: #10170f; color: #f8efdf; text-align: center; }
@@ -89,9 +95,10 @@ section { padding: clamp(60px, 7.5vw, 108px) 0; }
 .tablewrap { overflow-x: auto; margin-top: 16px; } table { border-collapse: collapse; width: 100%; font-size: 16px; } td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); } td:first-child { min-width: 130px; font-weight: 600; }
 details { border-bottom: 1px solid var(--line); padding: 16px 0; } summary { cursor: pointer; font-weight: 600; font-size: 19px; }
 
-footer.site { background: #0b1a15; color: #b9cbc3; padding: 44px 0 52px; font-size: 16px; } footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 48px; } footer.site a { color: #f8efdf; } footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 22px; } footer.site p { max-width: 54ch; }
+footer.site { background: #0b1a15; color: #b9cbc3; padding: 36px 0 32px; font-size: 15px; } footer.site a { color: #f8efdf; } footer.site p { max-width: none; }
+footer.site .top, footer.site .legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px; }
+footer.site .legal { margin-top: 26px; padding-top: 22px; border-top: 1px solid #243a33; } footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 16px; } footer.site nav a { text-decoration: none; padding: 4px 0; } footer.site nav a:hover { text-decoration: underline; }
 footer.site :focus-visible { outline-color: var(--primary); }
-
 @media (max-width: 1100px) {
   .try { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; } .try > .mid { grid-column: 1 / -1; order: -1; width: 100%; max-width: 620px; justify-self: center; }
   .anatomy, .duo, .two { gap: 44px; } .two { row-gap: 0; }
@@ -105,9 +112,9 @@ footer.site :focus-visible { outline-color: var(--primary); }
 @media (max-width: 600px) {
   .wrap { padding: 0 20px; } body { font-size: 17px; }
   .try { grid-template-columns: minmax(0, 1fr); } .found { min-height: 0; }
-  header.site .wrap { padding-top: 14px; padding-bottom: 12px; } header.site nav { width: 100%; justify-content: space-between; gap: 2px 10px; } header.site a { font-size: 15px; }
-  .hero { --zone: min(84vw, 340px); } .hero .words { padding-top: 124px; } .hero .soon { font-size: 15px; text-wrap: balance; }
+  header.site .wrap { padding-top: 14px; padding-bottom: 12px; } header.site nav { order: 1; width: 100%; justify-content: space-between; gap: 2px 10px; } header.site a { font-size: 15px; }
+  .hero { --zone: min(84vw, 340px); } .hero .words { padding-top: 132px; } [data-theme="light"] .home .hero .words { padding-top: 36px; } .hero .soon { font-size: 15px; text-wrap: balance; }
   .levels > div { display: grid; grid-template-columns: 64px 1fr; align-items: baseline; padding: 10px 0; }
-  footer.site nav { width: 100%; justify-content: space-between; gap: 8px; font-size: 15px; }
+  footer.site .legal { display: grid; gap: 8px; } footer.site nav { width: 100%; justify-content: space-between; gap: 8px; font-size: 15px; }
 }@media (max-width: 370px) { header.site nav { gap: 2px 6px; } header.site nav a, footer.site nav a { font-size: 13px; padding: 6px 0; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .venn * { animation: none !important; } }
