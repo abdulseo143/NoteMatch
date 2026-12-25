@@ -53,14 +53,14 @@
     }).filter(Boolean);
     const rating = num(o.rating, 5);
     return { id: N.uid(), name: str(o.name, 160), brand: str(o.brand, 100), conc: str(o.conc, 40), gender: str(o.gender, 12), size: num(o.size, 5000), price: num(o.price, 1e6), cur: str(o.cur, 3).toUpperCase().replace(/[^A-Z]/g, ''),
-      url: web(o.url), source: ['page', 'web', 'typed', 'shared'].includes(o.source) ? o.source : 'typed', scento: web(o.scento), notes, rating: rating ? Math.round(rating) : null, comment: str(o.comment, 1000), wears, added: Date.now() };
+      url: web(o.url), source: ['page', 'web', 'typed', 'shared'].includes(o.source) ? o.source : 'typed', notes, rating: rating ? Math.round(rating) : null, comment: str(o.comment, 1000), wears, added: Date.now() };
   };
   const key = (p) => N.fullName(p).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\b(eau|de|parfum|toilette|edp|edt|perfume|by|for|the)\b|\d+\s*ml\b/g, ' ').replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ').trim().split(' ').sort().join(' ');
   N.same = (a, b) => key(a) !== '' && key(a) === key(b);
 
   // ---- share file ----
   N.makeShare = (list, pairs, personal) => ({ app: 'notematch', v: 1, exported: new Date().toISOString(),
-    perfumes: list.map((p) => { const c = { ref: p.id, name: p.name, brand: p.brand, conc: p.conc, gender: p.gender, size: p.size, price: p.price, cur: p.cur, url: p.url, scento: p.scento, notes: p.notes }; if (personal) Object.assign(c, { rating: p.rating, comment: p.comment, wears: (p.wears || []).map(({ start, close, end, surface, weather }) => ({ start, close, end, surface, weather })) }); return c; }),
+    perfumes: list.map((p) => { const c = { ref: p.id, name: p.name, brand: p.brand, conc: p.conc, gender: p.gender, size: p.size, price: p.price, cur: p.cur, url: p.url, notes: p.notes }; if (personal) Object.assign(c, { rating: p.rating, comment: p.comment, wears: (p.wears || []).map(({ start, close, end, surface, weather }) => ({ start, close, end, surface, weather })) }); return c; }),
     pairs: personal ? pairs.filter((x) => list.some((p) => p.id === x.a) && list.some((p) => p.id === x.b)).map(({ a, b, score, at }) => ({ a, b, score, at })) : [] });
   N.readShare = function (text) {
     if (text.length > 5e6) throw new Error('This file is too large to be a NoteMatch file.');
@@ -96,7 +96,7 @@
     return l.join('\n');
   }).join('\n\n');
 
-  // ---- internet lookup: Scento Perfume API. Only the perfume or note names are sent, and answers are remembered for 30 days. ----
+  // ---- internet lookup: online perfume database. Only the perfume or note names are sent, and answers are remembered for 30 days. ----
   const API = 'https://www.scento.com/api/perfume/v1';
   const disk = typeof chrome !== 'undefined' && chrome.storage ? chrome.storage.local : null; // the website has none, so it remembers only until the tab closes
   const KEEP = 30 * 24 * HOUR, MAX = 300;
@@ -124,7 +124,7 @@
   function fromApi(d, page) {
     const py = d.pyramid || {};
     const flat = [].concat(d.notes || []).map((x) => (typeof x === 'string' ? x : (x && x.name) || ''));
-    const p = N.cleanPerfume({ name: d.name, brand: d.house, conc: d.concentration ? String(d.concentration).replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/ De /g, ' de ') : '', source: 'web', scento: page || '', notes: { top: py.top, heart: py.heart, base: py.base, other: py.top || py.heart || py.base ? [] : flat } });
+    const p = N.cleanPerfume({ name: d.name, brand: d.house, conc: d.concentration ? String(d.concentration).replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/ De /g, ' de ') : '', source: 'web', notes: { top: py.top, heart: py.heart, base: py.base, other: py.top || py.heart || py.base ? [] : flat } });
     p.character = typeof d.character === 'string' ? d.character.slice(0, 300) : '';
     return p;
   }

@@ -1,5 +1,5 @@
 /* The live comparison on the home page. It uses the extension's own code: link.js finds the perfume, notes.js matches it, kit.js draws it.
-   Everything shown comes from the store page or the Scento database at that moment. */
+   Everything shown comes from the store page or the perfume database at that moment. */
 document.querySelectorAll('[data-bottle]').forEach((e) => e.prepend(bottle({ notes: JSON.parse(e.dataset.bottle) }, 300)));
 /* The colour key lists the families in that bottle. */
 const shown = Array.from(new Set(Object.values(JSON.parse(document.querySelector("[data-bottle]").dataset.bottle)).flat().map(familyOf)));
@@ -19,7 +19,7 @@ function show(s, r) {
   const art = h('div', { class: 'art' });
   if (r.image) { const i = h('img', { src: r.image, alt: '', referrerpolicy: 'no-referrer', width: 88, height: 88 }); i.addEventListener('error', () => art.replaceChildren(bottle(p, 62))); art.append(i); } else art.append(bottle(p, 62));
   const from = { pyramid: 'Notes from ', list: 'Notes from ', guess: 'Notes guessed from the description on ', web: 'Notes from ', typed: 'Notes you typed' }[r.how];
-  const origin = r.how === 'typed' ? null : r.how === 'web' ? h('a', { href: p.scento || 'https://www.scento.com/', rel: 'noopener', target: '_blank', text: 'Scento' }) : h('a', { href: p.url, rel: 'noopener nofollow', target: '_blank', text: r.host });
+  const origin = r.how === 'typed' ? null : r.how === 'web' ? 'the perfume database' : h('a', { href: p.url, rel: 'noopener nofollow', target: '_blank', text: r.host });
   const brand = p.brand && !p.name.toLowerCase().includes(p.brand.toLowerCase()) ? p.brand : '';
   box(s).replaceChildren(h('div', { class: 'who' }, art, h('div', {}, h('h3', { text: p.name }), brand && h('p', { class: 'soft small', text: brand }), p.price && h('p', { class: 'small', text: N.money(p.price, p.cur) + (p.size ? ' for ' + p.size + ' ml' : '') }))),
     h('dl', { class: 'tiers' }, N.TIERS.filter((t) => p.notes[t].length).map((t) => [h('dt', { text: t === 'other' ? 'Notes' : N.TIER_NAMES[t] }), h('dd', {}, p.notes[t].map((l) => h('span', {}, h('i', { style: 'background:' + familyColor(familyOf(l)) }), l)))])),
