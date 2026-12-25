@@ -7,6 +7,7 @@ document.getElementById("key").append(...shown.map((g) => h("li", {}, h("i", { s
 
 const el = (id) => document.getElementById(id);
 const sides = { a: { run: 0, r: null }, b: { run: 0, r: null } };
+const asked = {}; // what each side last searched for
 const NAME = { a: 'first', b: 'second' };
 const box = (s) => el('card-' + s), input = (s) => el('in-' + s);
 const say = (s, ...kids) => { sides[s].r = null; box(s).replaceChildren(...kids); result(); };
@@ -45,6 +46,7 @@ async function work(s, message, fn) {
 const choose = (s, m) => work(s, 'Getting the notes of ' + m.name + '…', async () => { const p = await N.webPerfume(m); return () => (p && N.noteCount(p) ? (input(s).value = N.fullName(p), show(s, { p, how: 'web' })) : say(s, h('h3', { text: 'No notes yet' }), text('The database lists ' + m.name + ' without its notes.'), byHand(s, m.name, true))); });
 function find(s) {
   const t = input(s).value.trim(), url = N.asLink(t);
+  asked[s] = input(s).value;
   if (!t) { sides[s].run++; empty(s); return; }
   if (url) {
     const host = new URL(url).hostname.replace(/^www\./, '');
@@ -71,7 +73,8 @@ function result() {
   if (!a || !b) { seen = ''; el('score').replaceChildren(); out.className = 'venn wait'; out.replaceChildren(circles(), h('p', { text: a || b ? 'Add the ' + (a ? 'second' : 'first') + ' perfume to see the match' : 'Shared notes will meet in the middle' })); return; }
   const m = N.compare(a, b), A = N.weights(a), B = N.weights(b);
   const only = (x, y) => Array.from(x.entries()).filter(([id]) => !y.has(id)).map(([, v]) => v.label), both = Array.from(A.entries()).filter(([id]) => B.has(id)).map(([, v]) => v.label);
-  const list = (l, name, none) => h('ul', { 'aria-label': name }, (l.length > 7 ? l.slice(0, 6).concat('+' + (l.length - 6) + ' more') : l.length ? l : [none]).map((t) => h('li', { text: t })));
+  const most = innerWidth < 600 ? 5 : 7; // lines that fit inside a circle
+  const list = (l, name, none) => h('ul', { 'aria-label': name }, (l.length > most ? l.slice(0, most - 1).concat('+' + (l.length - most + 1) + ' more') : l.length ? l : [none]).map((t) => h('li', { text: t })));
   el('score').replaceChildren(h('strong', { text: m.score + '%' }), 'note match. ' + N.verdict(m.score) + (m.thin ? ', but one of them has few notes, so this is less reliable.' : '.'));
   const key = a.id + b.id; out.className = 'venn' + (key === seen ? '' : ' enter'); seen = key;
   out.replaceChildren(circles(), list(only(A, B), 'Only in ' + a.name, 'Nothing else'), list(both, 'In both', 'None shared'), list(only(B, A), 'Only in ' + b.name, 'Nothing else'));
@@ -81,13 +84,12 @@ for (const s of ['a', 'b']) {
   input(s).addEventListener('paste', () => setTimeout(() => find(s)));
   input(s).addEventListener('input', () => { if (!input(s).value) find(s); });
 }
-let asked = {};
 el('try-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const none = ['a', 'b'].filter((s) => !input(s).value.trim());
   if (none.length === 2) { input('a').focus(); return; }
   const on = document.activeElement;
-  for (const s of ['a', 'b']) if (input(s).value.trim() && (!sides[s].r || asked[s] !== input(s).value)) { asked[s] = input(s).value; find(s); }
+  for (const s of ['a', 'b']) if (input(s).value.trim() && (!sides[s].r || asked[s] !== input(s).value)) find(s);
   if (none.length) input(none[0]).focus(); else if (on && on.tagName === 'INPUT' && innerWidth < 900) on.blur();
 });
-document.querySelectorAll('[data-try]').forEach((b) => b.addEventListener('click', () => { const v = b.dataset.try.split('|'); ['a', 'b'].forEach((s, i) => { input(s).value = asked[s] = v[i]; find(s); }); }));
+document.querySelectorAll('[data-try]').forEach((b) => b.addEventListener('click', () => { const v = b.dataset.try.split('|'); ['a', 'b'].forEach((s, i) => { input(s).value = v[i]; find(s); }); }));
