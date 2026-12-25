@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abdulseo143.github.io/NoteMatch/sitemap.xml

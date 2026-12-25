@@ -1,0 +1,37 @@
+/* NoteMatch design tokens. Every colour, size and radius in the extension comes from this file. */
+:root {
+  color-scheme: light;
+  /* surfaces */
+  --ground: #edf2ef; --surface: #ffffff; --sunken: #e2eae6; --mast: #0e3a30; --on-mast: #f8efdf; --mast-soft: #b3cfc4;
+  /* text */
+  --ink: #10211c; --soft: #485c55; --link: #0c5a4b;
+  /* lines: hairline separates content, edge outlines a control (3:1 or better) */
+  --line: #cfdad4; --edge: #6d8178;
+  /* action and feedback */
+  --primary: #f2b134; --primary-press: #dc9a1c; --on-primary: #211603; --hover: #e6eeea; --bad: #a3262b; --good: #17683f; --focus: #0c5a4b;
+  /* the two perfumes in a comparison */
+  --a: #f2b134; --b: #ea7789; --a-tint: #fae3ae; --b-tint: #f9cfd5; --both: #fffaf0; --on-both: #211603;
+  /* note families */
+  --f-citrus: #ecc824; --f-fruity: #f1804f; --f-green: #5e9c57; --f-floral: #e27293; --f-spicy: #bd3f30; --f-woody: #84532f; --f-amber: #e09422; --f-gourmand: #cfa073;
+  --f-musk: #b7a8cf; --f-leather: #54382f; --f-aquatic: #4b9cbb; --f-none: #93a39c;
+  --gold: #c9973f;
+  /* type */
+  --font: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Google Sans Text", Roboto, "Noto Sans Arabic", sans-serif;
+  --display: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, "Google Sans", Roboto, "Noto Sans Arabic", sans-serif;
+  --t-xs: 12px; --t-s: 13px; --t-m: 14px; --t-l: 17px; --t-xl: 22px; --t-fig: 46px;
+  /* space: 4 px grid */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+  /* shape */
+  --r-s: 8px; --r-m: 16px; --r-full: 999px;
+  --h-s: 32px; --h-m: 40px;
+  /* motion */
+  --fast: .12s; --slow: .42s; --ease: cubic-bezier(.2, .7, .2, 1);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0a1613; --surface: #12231e; --sunken: #0b1b17; --mast: #0f2f27; --on-mast: #f8efdf; --mast-soft: #a5c3b8;
+  --ink: #f0f3ed; --soft: #a9bcb4; --link: #96d8c7; --line: #243a33; --edge: #71897f;
+  --primary-press: #ffca66; --hover: #1a3029; --bad: #ffa29b; --good: #86d6a5; --focus: #ffd589;
+  --a-tint: #59430f; --b-tint: #5f2835; --both: #f6ead2;
+  --f-woody: #a56c42; --f-leather: #86604f; --f-spicy: #d2503f; --f-none: #7d9087;
+}
