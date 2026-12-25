@@ -194,9 +194,9 @@ Fresh Notes|aquatic|نفحات منعشة|fresh,freshness,fresh accord`;
 
   // ---- reading notes out of page text ----
   const TIER = [
-    ['top', /^(?:the\s+)?(?:top|head|opening)(?:\s+notes?)?(?:\s+of)?$/i, /\b(?:top|head|opening)\s+notes?\b(?:\s+(?:are|is|of|include))?\s*[:\-–]?/gi],
-    ['heart', /^(?:the\s+)?(?:heart|middle|mid)(?:\s+notes?)?(?:\s+of)?$/i, /\b(?:heart|middle|mid)\s+notes?\b(?:\s+(?:are|is|of|include))?\s*[:\-–]?/gi],
-    ['base', /^(?:the\s+)?(?:base|dry\s*down|bottom)(?:\s+notes?)?(?:\s+of)?$/i, /\b(?:base|dry\s*down|bottom)\s+notes?\b(?:\s+(?:are|is|of|include))?\s*[:\-–]?/gi],
+    ['top', /^(?:the\s+)?(?:top|head|opening)(?:\s+notes?)?(?:\s+of)?$/i, /\b(?:the\s+)?(?:top|head|opening)\s+notes?\b(?:\s+(?:are|is|of|include))?\s*[:\-–]?/gi],
+    ['heart', /^(?:the\s+)?(?:heart|middle|mid)(?:\s+notes?)?(?:\s+of)?$/i, /\b(?:the\s+)?(?:heart|middle|mid)\s+notes?\b(?:\s+(?:are|is|of|include))?\s*[:\-–]?/gi],
+    ['base', /^(?:the\s+)?(?:base|dry\s*down|bottom)(?:\s+notes?)?(?:\s+of)?$/i, /\b(?:the\s+)?(?:base|dry\s*down|bottom)\s+notes?\b(?:\s+(?:are|is|of|include))?\s*[:\-–]?/gi],
   ];
   const TIER_AR = [['top', /(?:النفحات|المكونات|النوتات|نفحات|مكونات|نوتات)\s+(?:العليا|العلوية|الافتتاحية|عليا)\s*[:\-–]?/g], ['heart', /(?:النفحات|المكونات|النوتات|نفحات|مكونات|نوتات)\s+(?:الوسطى|القلبية|القلب|وسطى)\s*[:\-–]?/g], ['base', /(?:النفحات|المكونات|النوتات|نفحات|مكونات|نوتات)\s+(?:الأساسية|القاعدية|القاعدة|الاساسية|أساسية)\s*[:\-–]?/g]];
 
